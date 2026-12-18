@@ -27,14 +27,14 @@ const side = strand(14, 18)
   <div class="xmas" aria-hidden="true">
     <div class="xmas__night" />
 
-    <!-- Top strand -->
-    <div class="xmas__strand xmas__strand--top">
+    <!-- Top and bottom strands (bottom is a flipped copy) -->
+    <div v-for="pos in ['top', 'bottom']" :key="pos" :class="['xmas__strand', 'xmas__strand--' + pos]">
       <svg class="xmas__wire" viewBox="0 0 100 40" preserveAspectRatio="none">
         <path d="M0,0 Q50,52 100,0" />
       </svg>
       <span
         v-for="(b, i) in top"
-        :key="'t' + i"
+        :key="pos + i"
         class="xmas__bulb"
         :style="{ left: b.x + '%', top: b.y + 'px', '--c': b.color, animationDelay: b.delay }"
       />
@@ -94,6 +94,12 @@ const side = strand(14, 18)
   top: 0;
   left: 0;
   right: 0;
+}
+.xmas__strand--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: scaleY(-1);
 }
 .xmas__strand--left,
 .xmas__strand--right {
