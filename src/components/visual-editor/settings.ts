@@ -73,7 +73,8 @@ const STORAGE_KEY = 'protowiki:template-visual-editor:settings:v2'
 function defaults(): SuggestionSettings {
   return {
     enabled: true,
-    limit: null,
+    // Christmas card: 10 suggestions by default.
+    limit: 10,
     // Experimental suggestion types are off by default.
     types: Object.fromEntries(SUGGESTION_TYPES.map((t) => [t.id, !t.label.includes('(experimental)')])) as Record<
       SuggestionTypeId,
@@ -116,6 +117,8 @@ function load(): SuggestionSettings {
       ...rest,
       // The master switch is no longer exposed in the settings; always on.
       enabled: true,
+      // Christmas card: every visit starts with 10 suggestions.
+      limit: 10,
       // "Empty state in ToggleButton" is no longer exposed; always the empty button with a 0 badge.
       emptyState: 'selectable',
       types: { ...base.types, ...(rest?.types ?? {}) },
