@@ -150,7 +150,8 @@ const dismissedToneBlocks = new WeakSet<Element>()
 const modeEnabled = computed(() => suggestionSettings.enabled)
 
 function initialSuggestionsOn(): boolean {
-  return suggestionSettings.enabled
+  // Christmas card: the lightbulb starts off; turning it on switches the Christmas lights on.
+  return false
 }
 
 /** Suggestions start on, on desktop and mobile, for every editor. */
