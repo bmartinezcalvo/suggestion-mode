@@ -55,6 +55,9 @@ jobs:
 
           trap cleanup EXIT
 
+          # ProtoWiki git hooks (post-checkout) must not run in the gh-pages worktree.
+          git config --unset core.hooksPath || true
+
           retry 3 git fetch --no-tags origin gh-pages:refs/remotes/origin/gh-pages
           git worktree add --detach "$deploy_dir" refs/remotes/origin/gh-pages
 
